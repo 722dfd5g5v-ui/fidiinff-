@@ -1,0 +1,64 @@
+<style>
+  .chaos-element {
+    position: absolute;
+    color: white;
+    font-size: 24px;
+    text-shadow: 2px 2px 0 #000;
+    transition: all 0.1s ease-out;
+    pointer-events: none; /* Чтобы нельзя было кликнуть по летающим элементам */
+    user-select: none;
+  }
+</style>
+
+<div id="chaos-container"></div>
+
+<script>
+  const container = document.getElementById('chaos-container');
+  const phrases = [
+    "RANDOM MODE ACTIVATED",
+    "SYSTEM OVERLOAD",
+    "ERROR 404: SANITY NOT FOUND",
+    "GLITCH DETECTED",
+    "INITIALIZING CHAOS..."
+  ];
+
+  function createChaos() {
+    // Создаем 10 хаотичных элементов
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement('div');
+      el.className = 'chaos-element';
+      el.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+      
+      // Случайные координаты
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      
+      // Случайный поворот
+      const rotation = Math.random() * 360;
+      
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.transform = `rotate(\${rotation}deg)`;
+      el.style.color = `hsl(\${Math.random() * 360}, 100%, 50%)`;
+      
+      container.appendChild(el);
+    }
+  }
+
+  // Обновляем позиции каждые 500мс
+  setInterval(() => {
+    const elements = document.querySelectorAll('.chaos-element');
+    elements.forEach(el => {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      const rotation = Math.random() * 360;
+      
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.transform = `rotate(\${rotation}deg)`;
+      el.style.color = `hsl(\${Math.random() * 360}, 100%, 50%)`;
+    });
+  }, 500);
+
+  createChaos();
+</script>
